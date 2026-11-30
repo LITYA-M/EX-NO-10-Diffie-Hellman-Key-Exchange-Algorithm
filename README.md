@@ -1,3 +1,6 @@
+# NAME:- LITYA M
+# REGNO:- 212225230152
+
 # EX-NO-10-Diffie-Hellman-Key-Exchange-Algorithm
 
 ## AIM:
@@ -19,11 +22,57 @@ To Implement Diffie Hellman Key Exchange Algorithm
 5. Security: The difficulty of computing discrete logarithms ensures that the shared key remains secure even if public values are intercepted.
 
 ## Program:
+```
+#include <stdio.h>
 
+int main()
+{
+    int p, g, a, b, x, y, ka, kb;
+
+    printf("Enter prime number p: ");
+    scanf("%d", &p);
+
+    printf("Enter primitive root g: ");
+    scanf("%d", &g);
+
+    printf("Enter private key of Alice: ");
+    scanf("%d", &a);
+
+    printf("Enter private key of Bob: ");
+    scanf("%d", &b);
+
+    // Public keys
+    x = 1;
+    for(int i = 0; i < a; i++)
+        x = (x * g) % p;
+
+    y = 1;
+    for(int i = 0; i < b; i++)
+        y = (y * g) % p;
+
+    // Shared secret keys
+    ka = 1;
+    for(int i = 0; i < a; i++)
+        ka = (ka * y) % p;
+
+    kb = 1;
+    for(int i = 0; i < b; i++)
+        kb = (kb * x) % p;
+
+    printf("Alice's public key: %d\n", x);
+    printf("Bob's public key: %d\n", y);
+
+    printf("Alice's shared key: %d\n", ka);
+    printf("Bob's shared key: %d\n", kb);
+
+    return 0;
+}
+```
 
 
 ## Output:
 
+<img width="1495" height="662" alt="image" src="https://github.com/user-attachments/assets/bc2df731-68e7-414f-8e0d-3f90efb66f62" />
 
 
 ## Result:
